@@ -122,4 +122,485 @@
       transition: transform 0.2s;
     }
 
-    .cart-btn:
+    .cart-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .cart-count {
+      background: #fff;
+      color: var(--primary-dark);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1200px;
+      margin: 24px auto 12px;
+      padding: 0 18px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #ffe3ec 0%, #fff0f6 50%, #ffd6e4 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .hero-card p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 650px;
+      margin: 0 auto 18px;
+    }
+
+    .info-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .badge a {
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    /* Products Grid */
+    main {
+      max-width: 1200px;
+      margin: 24px auto 60px;
+      padding: 0 18px;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(224, 87, 128, 0.18);
+    }
+
+    .card-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #fce7ee;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .price-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(224, 87, 128, 0.95);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+
+    .card-body h3 {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .card-body p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-add {
+      flex: 1;
+      background: linear-gradient(135deg, var(--primary), #ff7aa2);
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-add:hover {
+      opacity: 0.92;
+    }
+
+    /* Cart Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 35, 43, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      border-radius: 22px;
+      padding: 20px;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      color: var(--primary-dark);
+    }
+
+    .close-btn {
+      background: #fce7ee;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--primary-dark);
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .cart-item-info strong {
+      display: block;
+      color: var(--text);
+    }
+
+    .cart-item-info span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-controls button {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff5f8;
+      color: var(--primary-dark);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 16px 0;
+    }
+
+    .checkout-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checkout-form input {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      outline: none;
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">K</div>
+        <div>
+          <h1>Kokii Lashes Artist</h1>
+          <span>اختاري الستايل اللي يبرز جمال عينيكِ</span>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ابحثي عن نوع الرموش (مثل: Classic, Cat Eye)..." oninput="renderProducts()">
+      </div>
+
+      <button class="cart-btn" onclick="openCart()">
+        <span>السلة</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <h2>إطلالة ناعمة وساحرة مع Kokii Lashes Artist</h2>
+      <p>مجموعة مختارة من أحدث ستايلات الرموش بأعلى جودة وأسعار مناسبة للجميع. اختاري الستايل المفضل ليكِ واحجزي دلوقتي بسهولة.</p>
+      <div class="info-badges">
+        <div class="badge">📍 العنوان: طنطا - شارع الجمهورية - شارع الحكمة</div>
+        <div class="badge">📞 للحجز: <a href="tel:01206070495">01206070495</a></div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <h2 class="section-title">الستايلات المتاحة</h2>
+    <div class="products-grid" id="productsGrid"></div>
+  </main>
+
+  <!-- Cart Modal -->
+  <div class="overlay" id="cartOverlay" onclick="closeCart(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>سلة الحجز</h3>
+        <button class="close-btn" onclick="closeCart()">×</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="cart-total">
+        <span>الإجمالي:</span>
+        <span id="cartTotal">0 جنيه</span>
+      </div>
+      <form class="checkout-form" onsubmit="sendWhatsApp(event)">
+        <input type="text" id="customerName" placeholder="الاسم" required>
+        <input type="tel" id="customerPhone" placeholder="رقم الموبايل" required>
+        <input type="text" id="customerNote" placeholder="ملاحظات أو الموعد المناسب (اختياري)">
+        <button type="submit" class="btn-whatsapp">تأكيد الحجز عبر واتساب</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    © 2027 Kokii Lashes Artist — طنطا، شارع الجمهورية - شارع الحكمة | للحجز: 01206070495
+  </footer>
+
+  <script>
+    const products = [
+      { id: 1, name: "Classic", price: 75, image: "images/classic.html.jpeg", description: "مظهر طبيعي وناعم يبرز جمال الرموش بشكل يومي أنيق." },
+      { id: 2, name: "Hybrid", price: 110, image: "images/hybrid.html.jpeg", description: "مزيج متوازن بين الكلاسيك والفوليوم لكثافة جذابة وطبيعية." },
+      { id: 3, name: "Volume", price: 120, image: "images/volume.html.jpeg", description: "كثافة أعلى وامتلاء واضح لإطلالة مسائية ساحرة." },
+      { id: 4, name: "Mega Volume", price: 130, image: "images/mega-volume.html.jpeg", description: "أقصى درجات الكثافة والسواد لمظهر جريء ومميز جداً." },
+      { id: 5, name: "Wispy", price: 140, image: "images/wispy.html.jpeg", description: "توزيع بأطوال متدرجة لإعطاء تأثير ريشي جذاب وعصري." },
+      { id: 6, name: "Cat Eye", price: 150, image: "images/cat-eye.html.jpeg", description: "رموش أطول عند الزاوية الخارجية لسحبة عين جذابة." },
+      { id: 7, name: "Doll Eye", price: 160, image: "images/doll-eye.html.jpeg", description: "رموش أطول في المنتصف لتوسيع العين ومنحها مظهر بريء وحيوي." },
+      { id: 8, name: "Lash Lift", price: 170, image: "images/lash-lift.html.jpeg", description: "رفع وتقويس الرموش الطبيعية لمظهر أطول وأكثر إشراقاً." },
+      { id: 9, name: "Anime", price: 100, image: "images/anime.html.jpeg", description: "خصلات بارزة ومحددة مستوحاة من ستايل الأنمي العصري." }
+    ];
+
+    let cart = [];
+
+    function renderProducts() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const grid = document.getElementById('productsGrid');
+      const filtered = products.filter(p =>
+        p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q)
+      );
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="card">
+          <div class="card-img-wrap">
+            <img src="${p.image}" alt="${p.name}" loading="lazy">
+            <span class="price-tag">${p.price} جنيه</span>
+          </div>
+          <div class="card-body">
+            <h3>${p.name}</h3>
+            <p>${p.description}</p>
+            <div class="card-actions">
+              <button class="btn-add" onclick="addToCart(${p.id})">إضافة للسلة +</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      const item = cart.find(i => i.id === id);
+      if (item) {
+        item.qty += 1;
+      } else {
+        const product = products.find(p => p.id === id);
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('cartTotal').textContent = `${total} جنيه`;
+
+      const container = document.getElementById('cartItems');
+      if (cart.length === 0) {
+        container.innerHTML = '<p style="text-align:center;color:#7a5c66;padding:16px 0;">السلة فارغة حالياً.</p>';
+        return;
+      }
+
+      container.innerHTML = cart.map(i => `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <strong>${i.name}</strong>
+            <span>${i.price} × ${i.qty} = ${i.price * i.qty} جنيه</span>
+          </div>
+          <div class="qty-controls">
+            <button onclick="changeQty(${i.id}, -1)">-</button>
+            <span>${i.qty}</span>
+            <button onclick="changeQty(${i.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openCart() {
+      document.getElementById('cartOverlay').classList.add('open');
+      updateCartUI();
+    }
+
+    function closeCart() {
+      document.getElementById('cartOverlay').classList.remove('open');
+    }
+
+    function sendWhatsApp(e) {
+      e.preventDefault();
+      if (cart.length === 0) {
+        alert('اختاري ستايل واحد على الأقل الأول!');
+        return;
+      }
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const note = document.getElementById('customerNote').value.trim();
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      const details = cart.map(i => `- ${i.name} (${i.qty}) = ${i.price * i.qty} جنيه`).join('%0A');
+      const msg = `حجز جديد من موقع Kokii Lashes Artist:%0Aالاسم: ${name}%0Aالموبايل: ${phone}%0Aالطلبات:%0A${details}%0Aالإجمالي: ${total} جنيه${note ? '%0Aملاحظات: ' + note : ''}`;
+      window.open(`https://wa.me/201206070495?text=${msg}`, '_blank');
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
