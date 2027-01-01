@@ -105,7 +105,7 @@
   <!-- ===================================================================== -->
   <header class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-gold-400/30 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-
+      
       <!-- Brand Logo -->
       <a href="#top" class="flex flex-col items-start group leading-none">
         <div class="flex items-center gap-1.5">
@@ -257,7 +257,7 @@
       <!-- Info Note for Local Images Folder -->
       <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-cream-100 border border-gold-400/50 rounded-2xl px-4 py-2.5 shadow-sm text-xs sm:text-sm text-emeraldDeep-900">
         <span class="font-bold text-gold-600">✦</span>
-        <span>يتم تحميل الصور مباشرة من مجلد <code class="bg-white border border-gold-400/40 rounded px-1.5 py-0.5 font-mono text-xs" dir="ltr">lashes/</code> بجانب ملف <code class="bg-white border border-gold-400/40 rounded px-1.5 py-0.5 font-mono text-xs" dir="ltr">index.html</code></span>
+        <span>يتم تحميل الصور مباشرة من مجلد <code class="bg-white border border-gold-400/40 rounded px-1.5 py-0.5 font-mono text-xs" dir="ltr">images/</code> بجانب ملف <code class="bg-white border border-gold-400/40 rounded px-1.5 py-0.5 font-mono text-xs" dir="ltr">index.html</code></span>
       </div>
     </div>
 
@@ -301,7 +301,7 @@
   <footer id="contact" class="bg-emeraldDeep-900 text-cream-100 border-t-4 border-gold-400/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-center md:text-right">
-
+        
         <!-- Brand Column -->
         <div class="flex flex-col items-center md:items-start">
           <span class="font-logo text-5xl gold-text leading-none">kokii</span>
@@ -405,7 +405,7 @@
 
     <!-- Scrollable Cart Content -->
     <div class="flex-1 overflow-y-auto custom-scroll p-5 space-y-6">
-
+      
       <!-- Items Container -->
       <div>
         <h4 class="text-sm font-bold text-emeraldDeep-900 mb-3 flex items-center justify-between">
@@ -498,13 +498,13 @@
   <!-- JAVASCRIPT: Catalog Rendering, Cart State, & WhatsApp Booking         -->
   <!-- ===================================================================== -->
   <script>
-    // Exact 9 Lash Styles, Prices, and image paths inside lashes/ folder
+    // Exact 9 Lash Styles, Prices, and separate image paths inside images/ folder
     const products = [
       {
         id: 'classic',
         name: 'Classic',
         price: 75,
-        image: 'lashes/classic.jpg',
+        image: 'images/classic.jpg',
         desc: 'مظهر طبيعي وناعم للاستخدام اليومي',
         badge: 'ناعم وطبيعي'
       },
@@ -512,7 +512,7 @@
         id: 'hybrid',
         name: 'Hybrid',
         price: 110,
-        image: 'lashes/hybrid.jpg',
+        image: 'images/hybrid.jpg',
         desc: 'مزيج مثالي بين الكلاسيك والفوليوم لإطلالة متوازنة',
         badge: 'الأكثر توازناً'
       },
@@ -520,7 +520,7 @@
         id: 'volume',
         name: 'Volume',
         price: 120,
-        image: 'lashes/volume.jpg',
+        image: 'images/volume.jpg',
         desc: 'كثافة جذابة وامتلاء أنيق للرموش',
         badge: 'كثافة أنيقة'
       },
@@ -528,7 +528,7 @@
         id: 'mega-volume',
         name: 'Mega Volume',
         price: 130,
-        image: 'lashes/mega-volume.jpg',
+        image: 'images/mega-volume.jpg',
         desc: 'أقصى كثافة وعمق لإطلالة درامية فاخرة',
         badge: 'أقصى كثافة'
       },
@@ -536,7 +536,7 @@
         id: 'wispy',
         name: 'Wispy',
         price: 140,
-        image: 'lashes/wispy.jpg',
+        image: 'images/wispy.jpg',
         desc: 'تأثير متدرج وأنيق يشبه الرموش الطبيعية الممشوطة',
         badge: 'ممشوط ومتدرج'
       },
@@ -544,7 +544,7 @@
         id: 'cat-eye',
         name: 'Cat Eye',
         price: 150,
-        image: 'lashes/cat-eye.jpg',
+        image: 'images/cat-eye.jpg',
         desc: 'سحبة عين القطة الجذابة لرفع الزاوية الخارجية',
         badge: 'الأكثر طلباً'
       },
@@ -552,7 +552,7 @@
         id: 'doll-eye',
         name: 'Doll Eye',
         price: 160,
-        image: 'lashes/doll-eye.jpg',
+        image: 'images/doll-eye.jpg',
         desc: 'توسيع العين وإبرازها بإطلالة ناعمة تشبه الدمى',
         badge: 'توسيع للعين'
       },
@@ -560,7 +560,7 @@
         id: 'lash-lift',
         name: 'Lash Lift',
         price: 170,
-        image: 'lashes/lash-lift.jpg',
+        image: 'images/lash-lift.jpg',
         desc: 'رفع وتقويس الرموش الطبيعية لإشراقة فورية',
         badge: 'رفع طبيعي'
       },
@@ -568,7 +568,7 @@
         id: 'anime',
         name: 'Anime',
         price: 100,
-        image: 'lashes/anime.jpg',
+        image: 'images/anime.jpg',
         desc: 'ستايل الأنمي العصري بخصلات بارزة ومميزة',
         badge: 'تريند 2027'
       }
@@ -577,8 +577,8 @@
     // Cart State stored in memory (array of { ...product, qty })
     let cart = [];
 
-    // Fallback handler when a local image file isn't found in lashes/
-    function handleImageFallback(imgEl) {
+    // Fallback handler when a local image file isn't found in images/
+    function handleImageFallback(imgEl, name, expectedPath) {
       imgEl.classList.add('hidden');
       const fallback = imgEl.nextElementSibling;
       if (fallback) {
@@ -587,7 +587,7 @@
       }
     }
 
-    // Render the 9 Lash Style Cards using direct <img> tags from lashes/
+    // Render the 9 Lash Style Cards using direct <img> tags from images/
     function renderCatalog() {
       const grid = document.getElementById('lash-grid');
       grid.innerHTML = products.map((product) => `
@@ -598,7 +598,7 @@
               src="${product.image}"
               alt="${product.name}"
               class="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
-              onerror="handleImageFallback(this)"
+              onerror="handleImageFallback(this, '${product.name}', '${product.image}')"
             />
             <!-- Clean Gold-Accented Fallback Placeholder -->
             <div class="hidden absolute inset-0 flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-cream-100 via-cream-200 to-cream-100">
