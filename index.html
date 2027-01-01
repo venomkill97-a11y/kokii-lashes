@@ -5,21 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>kokii - LASHES ARTIST | عرض الكريسماس الخاص</title>
 
+  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
+  <!-- Google Fonts: Cairo & Tajawal (Arabic), Playfair Display & Great Vibes (Luxury English Logo) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
 
+  <!-- Tailwind Custom Configuration -->
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            cream: { 50: '#FFFDF9', 100: '#FDF8EE', 200: '#F8EFE0', 300: '#EFE0C6' },
-            gold: { 300: '#E8CC86', 400: '#D4AF37', 500: '#B89128', 600: '#936F1A' },
-            emeraldDeep: { 800: '#0F3D2E', 900: '#092B20' },
-            burgundy: { 700: '#7D1928', 800: '#64121E', 900: '#4B0C16' },
+            cream: {
+              50: '#FFFDF9',
+              100: '#FDF8EE',
+              200: '#F8EFE0',
+              300: '#EFE0C6',
+            },
+            gold: {
+              300: '#E8CC86',
+              400: '#D4AF37',
+              500: '#B89128',
+              600: '#936F1A',
+            },
+            emeraldDeep: {
+              800: '#0F3D2E',
+              900: '#092B20',
+            },
+            burgundy: {
+              700: '#7D1928',
+              800: '#64121E',
+              900: '#4B0C16',
+            },
           },
           fontFamily: {
             cairo: ['Cairo', 'Tajawal', 'sans-serif'],
@@ -41,36 +61,63 @@
       background-color: #FDF8EE;
       color: #1F2937;
     }
+
+    /* Gold shimmer text effect for the luxury brand logo */
     .gold-text {
       background: linear-gradient(135deg, #936F1A 0%, #D4AF37 35%, #F4DF9B 55%, #B89128 80%, #8A6614 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
+
+    .gold-border-gradient {
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+
+    /* Subtle festive background pattern */
     .festive-pattern {
       background-image:
         radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
         radial-gradient(circle at 85% 30%, rgba(125, 25, 40, 0.06) 0%, transparent 45%),
         radial-gradient(circle at 50% 85%, rgba(15, 61, 46, 0.06) 0%, transparent 45%);
     }
-    .custom-scroll::-webkit-scrollbar { width: 6px; }
-    .custom-scroll::-webkit-scrollbar-track { background: #F8EFE0; }
-    .custom-scroll::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 9999px; }
+
+    /* Smooth scrollbar for cart drawer */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #F8EFE0;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #D4AF37;
+      border-radius: 9999px;
+    }
   </style>
 </head>
 <body class="festive-pattern min-h-screen flex flex-col antialiased selection:bg-gold-400 selection:text-white">
 
+  <!-- Toast Notification Container (No alerts used) -->
   <div id="toast-container" class="fixed bottom-6 left-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- HEADER -->
+  <!-- ===================================================================== -->
+  <!-- 1. HEADER / NAVBAR                                                    -->
+  <!-- ===================================================================== -->
   <header class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-gold-400/30 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo -->
       <a href="#top" class="flex flex-col items-start group leading-none">
         <div class="flex items-center gap-1.5">
           <span class="font-logo text-4xl sm:text-5xl gold-text tracking-wide pt-1">kokii</span>
+          <!-- Tiny Decorative Lash SVG -->
           <svg class="w-7 h-5 text-gold-500 -mt-2 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <path d="M6 22C20 26 42 26 58 14" />
-            <path d="M18 24L14 14" /><path d="M26 25L24 12" /><path d="M35 24L36 11" /><path d="M44 22L48 9" /><path d="M52 18L58 6" />
+            <path d="M18 24L14 14" />
+            <path d="M26 25L24 12" />
+            <path d="M35 24L36 11" />
+            <path d="M44 22L48 9" />
+            <path d="M52 18L58 6" />
           </svg>
         </div>
         <span class="text-[10px] sm:text-xs font-serifLux tracking-[0.26em] text-emeraldDeep-800 uppercase -mt-1">
@@ -78,12 +125,14 @@
         </span>
       </a>
 
+      <!-- Quick Navigation Links (Desktop) -->
       <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-emeraldDeep-900">
         <a href="#catalog" class="hover:text-gold-600 transition-colors">الكتالوج والأسعار</a>
         <a href="#booking-cta" class="hover:text-gold-600 transition-colors">احجزي الآن</a>
         <a href="#contact" class="hover:text-gold-600 transition-colors">الموقع والتواصل</a>
       </nav>
 
+      <!-- Header Shopping Cart Button -->
       <button
         id="open-cart-btn"
         type="button"
@@ -94,51 +143,126 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
         </svg>
         <span class="text-sm font-bold hidden sm:inline">سلة الحجز</span>
-        <span id="cart-count-badge" class="bg-burgundy-700 text-white text-xs font-extrabold min-w-[22px] h-[22px] px-1.5 rounded-full flex items-center justify-center border border-gold-300/60">0</span>
+        <span
+          id="cart-count-badge"
+          class="bg-burgundy-700 text-white text-xs font-extrabold min-w-[22px] h-[22px] px-1.5 rounded-full flex items-center justify-center border border-gold-300/60"
+        >
+          0
+        </span>
       </button>
+    </div>
+
+    <!-- Mobile Quick Links Bar -->
+    <div class="md:hidden border-t border-gold-400/20 bg-cream-100/80 px-4 py-2 flex items-center justify-center gap-5 text-xs font-semibold text-emeraldDeep-900">
+      <a href="#catalog" class="hover:text-gold-600">الكتالوج والأسعار</a>
+      <span class="text-gold-400">•</span>
+      <a href="#booking-cta" class="hover:text-gold-600">احجزي الآن</a>
+      <span class="text-gold-400">•</span>
+      <a href="#contact" class="hover:text-gold-600">الموقع والتواصل</a>
     </div>
   </header>
 
-  <!-- HERO -->
+  <!-- ===================================================================== -->
+  <!-- 2. HERO SECTION                                                       -->
+  <!-- ===================================================================== -->
   <section id="top" class="relative overflow-hidden bg-gradient-to-b from-emeraldDeep-900 via-emeraldDeep-800 to-emeraldDeep-900 text-cream-50">
+    <!-- Decorative Gold & Burgundy Radial Accents -->
     <div class="absolute inset-0 pointer-events-none opacity-40" style="background-image: radial-gradient(circle at 20% 25%, #D4AF37 0%, transparent 32%), radial-gradient(circle at 80% 70%, #7D1928 0%, transparent 38%);"></div>
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 text-center">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-burgundy-800/90 border border-gold-400/60 text-gold-300 text-xs sm:text-sm font-semibold mb-6">
+    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-burgundy-700 via-gold-400 to-burgundy-700"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 text-center">
+      <!-- Festive Pill Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-burgundy-800/90 border border-gold-400/60 text-gold-300 text-xs sm:text-sm font-semibold mb-6 shadow-md">
         <span>✨</span>
         <span>عروض حصرية لفترة محدودة — 9 ستايلات احترافية</span>
         <span>✨</span>
       </div>
-      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-3">
+
+      <!-- Main Title -->
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-4">
         <span class="block text-cream-50">عرض الكريسماس الخاص</span>
-        <span class="block font-serifLux italic gold-text text-2xl sm:text-4xl lg:text-5xl mt-2">Christmas Offer</span>
+        <span class="block font-serifLux italic gold-text text-2xl sm:text-4xl lg:text-5xl mt-2">
+          Christmas Offer
+        </span>
       </h1>
-      <p class="max-w-2xl mx-auto text-sm sm:text-lg text-cream-200/95 mb-8">
-        <span class="font-serifLux text-gold-300">Pretty Lashes For the Festive Season</span>
+
+      <!-- Subtitle -->
+      <p class="max-w-2xl mx-auto text-sm sm:text-lg text-cream-200/95 font-medium leading-relaxed mb-8">
+        <span class="font-serifLux tracking-wide text-gold-300">Pretty Lashes For the Festive Season</span>
         <span class="mx-2 text-gold-400">|</span>
         <span>رموش ساحرة لإطلالة مميزة</span>
       </p>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="#catalog" class="w-full sm:w-auto bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 text-emeraldDeep-900 font-extrabold px-8 py-3.5 rounded-full shadow-goldGlow">
-          تصفحي الـ 9 ستايلات والأسعار
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+        <a
+          href="#catalog"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 hover:brightness-105 text-emeraldDeep-900 font-extrabold px-8 py-3.5 rounded-full shadow-goldGlow transition-transform duration-200 hover:-translate-y-0.5 text-base"
+        >
+          <span>تصفحي الـ 9 ستايلات والأسعار</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
         </a>
-        <button type="button" onclick="openCart()" class="w-full sm:w-auto bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 font-bold px-7 py-3.5 rounded-full border border-gold-400/50 cursor-pointer">
-          احجزي موعدك الآن
+
+        <button
+          type="button"
+          onclick="openCart()"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 font-bold px-7 py-3.5 rounded-full border border-gold-400/50 shadow-md transition-all duration-200 cursor-pointer"
+        >
+          <span>احجزي موعدك الآن</span>
         </button>
       </div>
+
+      <!-- Quick Contact Badge (Phone & Location) -->
+      <div class="inline-flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 bg-cream-50/10 backdrop-blur-sm border border-gold-400/40 rounded-2xl px-5 py-3.5 text-xs sm:text-sm text-cream-100">
+        <a href="tel:01206070495" class="flex items-center gap-2 hover:text-gold-300 transition-colors font-semibold" dir="ltr">
+          <svg class="w-4 h-4 text-gold-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+          <span>01206070495</span>
+        </a>
+        <span class="hidden sm:inline text-gold-400/70">|</span>
+        <div class="flex items-center gap-2 text-center">
+          <svg class="w-4 h-4 text-gold-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span dir="ltr">Tanta - El Gomhoreya St - El Hekma St</span>
+        </div>
+      </div>
     </div>
+
+    <!-- Bottom Gold Divider Wave -->
+    <div class="h-1.5 bg-gradient-to-r from-burgundy-700 via-gold-400 to-burgundy-700"></div>
   </section>
 
-  <!-- MAIN CATALOG -->
+  <!-- ===================================================================== -->
+  <!-- 3. 9 LASH STYLES CATALOG (3x3 Grid Desktop, 2 Tablet, 1 Mobile)       -->
+  <!-- ===================================================================== -->
   <main id="catalog" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-    <div class="text-center max-w-2xl mx-auto mb-8">
-      <span class="inline-block text-burgundy-700 font-serifLux italic text-lg mb-1">9 Lash Styles on Real Eyes</span>
-      <h2 class="text-2xl sm:text-4xl font-extrabold text-emeraldDeep-900 mb-3">الكتالوج والأسعار الخاصة بعرض الكريسماس</h2>
+    <!-- Section Heading -->
+    <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+      <span class="inline-block text-burgundy-700 font-serifLux italic text-lg sm:text-xl mb-1">
+        9 Lash Styles on Real Eyes
+      </span>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-emeraldDeep-900 mb-3">
+        الكتالوج والأسعار الخاصة بعرض الكريسماس
+      </h2>
+      <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto mb-4"></div>
+      <p class="text-sm sm:text-base text-gray-600 mb-5">
+        اختاري الستايل المناسب لشكل عينك، أضيفيه للسلة، واحجزي موعدك مباشرة عبر واتساب في ثوانٍ.
+      </p>
+
+      <!-- Info Note for Local Images Folder -->
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-cream-100 border border-gold-400/50 rounded-2xl px-4 py-2.5 shadow-sm text-xs sm:text-sm text-emeraldDeep-900">
+        <span class="font-bold text-gold-600">✦</span>
+        <span>يتم تحميل الصور مباشرة من مجلد <code class="bg-white border border-gold-400/40 rounded px-1.5 py-0.5 font-mono text-xs" dir="ltr">images/</code> بجانب ملف <code class="bg-white border border-gold-400/40 rounded px-1.5 py-0.5 font-mono text-xs" dir="ltr">index.html</code></span>
+      </div>
     </div>
 
-    <!-- =============================================================== -->
-    <!-- لوحة الفحص التلقائي للصور (تظهر حالة كل صورة من الـ 9)           -->
-    <!-- =============================================================== -->
-    <section id="image-diagnostics" class="mb-10 bg-white rounded-2xl border border-gold-400/60 shadow-sm overflow-hidden">
+    <!-- Image Diagnostics Panel (Auto-Check 200 vs 404) -->
+    <section id="image-diagnostics" class="mb-10 bg-cream-50 rounded-2xl border border-gold-400/60 shadow-sm overflow-hidden">
       <div class="bg-emeraldDeep-900 text-cream-50 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2 text-sm font-bold">
           <span>🔍 فحص حالة الصور (9 صور)</span>
@@ -150,7 +274,7 @@
           <button
             type="button"
             onclick="reloadCatalogImages()"
-            class="text-xs font-bold bg-gold-400 hover:bg-gold-300 text-emeraldDeep-900 px-3 py-1.5 rounded-full cursor-pointer"
+            class="text-xs font-bold bg-gold-400 hover:bg-gold-300 text-emeraldDeep-900 px-3 py-1.5 rounded-full cursor-pointer transition-colors"
           >
             إعادة الفحص
           </button>
@@ -158,7 +282,7 @@
             type="button"
             onclick="toggleDiagnostics()"
             id="diag-toggle-btn"
-            class="text-xs font-bold bg-cream-50/15 hover:bg-cream-50/25 text-cream-50 px-3 py-1.5 rounded-full cursor-pointer"
+            class="text-xs font-bold bg-cream-50/15 hover:bg-cream-50/25 text-cream-50 px-3 py-1.5 rounded-full cursor-pointer transition-colors"
           >
             إخفاء القائمة
           </button>
@@ -175,299 +299,228 @@
       </div>
     </section>
 
-    <div id="lash-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"></div>
+    <!-- Responsive 3x3 Product Grid -->
+    <div id="lash-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+      <!-- Populated dynamically via JavaScript below -->
+    </div>
 
-    <section id="booking-cta" class="mt-16 rounded-3xl bg-gradient-to-l from-burgundy-900 via-burgundy-800 to-emeraldDeep-900 p-8 sm:p-10 text-cream-50 shadow-luxury border border-gold-400/40 flex flex-col md:flex-row items-center justify-between gap-6">
+    <!-- Quick Booking Highlight Banner -->
+    <section id="booking-cta" class="mt-16 sm:mt-20 rounded-3xl bg-gradient-to-l from-burgundy-900 via-burgundy-800 to-emeraldDeep-900 p-8 sm:p-10 text-cream-50 shadow-luxury border border-gold-400/40 flex flex-col md:flex-row items-center justify-between gap-6">
       <div class="text-center md:text-right">
+        <span class="text-gold-300 font-serifLux italic text-lg block mb-1">Ready for Festive Glam?</span>
         <h3 class="text-2xl sm:text-3xl font-extrabold mb-2">جاهزة لإطلالة رموش تخطف الأنظار؟</h3>
-        <p class="text-cream-200/90 text-sm sm:text-base">جمعي الستايلات التي أعجبتك في السلة وأرسلي تفاصيل الحجز مباشرة إلى واتساب.</p>
+        <p class="text-cream-200/90 text-sm sm:text-base">
+          جمعي الستايلات التي أعجبتك في السلة وأرسلي تفاصيل الحجز مباشرة إلى رقمنا على واتساب.
+        </p>
       </div>
       <div class="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
-        <button type="button" onclick="openCart()" class="w-full sm:w-auto bg-gold-400 hover:bg-gold-300 text-emeraldDeep-900 font-extrabold px-7 py-3.5 rounded-full cursor-pointer whitespace-nowrap">
+        <button
+          type="button"
+          onclick="openCart()"
+          class="w-full sm:w-auto bg-gold-400 hover:bg-gold-300 text-emeraldDeep-900 font-extrabold px-7 py-3.5 rounded-full shadow-goldGlow transition-all cursor-pointer whitespace-nowrap"
+        >
           مراجعة السلة وإرسال الحجز
         </button>
-        <a href="https://wa.me/201206070495" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center bg-emeraldDeep-800 text-cream-50 font-bold px-6 py-3.5 rounded-full border border-gold-400/40 whitespace-nowrap">
-          تواصلي واتساب
+        <a
+          href="https://wa.me/201206070495"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emeraldDeep-800/80 hover:bg-emeraldDeep-800 text-cream-50 font-bold px-6 py-3.5 rounded-full border border-gold-400/40 transition-all whitespace-nowrap"
+        >
+          <span>تواصلي واتساب</span>
         </a>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
+  <!-- ===================================================================== -->
+  <!-- 5. FOOTER / CONTACT SECTION                                           -->
+  <!-- ===================================================================== -->
   <footer id="contact" class="bg-emeraldDeep-900 text-cream-100 border-t-4 border-gold-400/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center md:text-right grid grid-cols-1 md:grid-cols-3 gap-10">
-      <div>
-        <span class="font-logo text-5xl gold-text leading-none block">kokii</span>
-        <span class="font-serifLux text-xs tracking-[0.28em] text-gold-300 uppercase">Lashes Artist</span>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-center md:text-right">
+        
+        <!-- Brand Column -->
+        <div class="flex flex-col items-center md:items-start">
+          <span class="font-logo text-5xl gold-text leading-none">kokii</span>
+          <span class="font-serifLux text-xs tracking-[0.28em] text-gold-300 uppercase mt-1 mb-4">
+            Lashes Artist
+          </span>
+          <p class="text-sm text-cream-200/80 leading-relaxed max-w-xs">
+            متخصصون في تركيب الرموش الاحترافية بجميع الستايلات العصرية لإبراز جمال عينيك بأعلى جودة وأفضل أسعار في طنطا.
+          </p>
+        </div>
+
+        <!-- Phone & WhatsApp Column -->
+        <div class="flex flex-col items-center md:items-start">
+          <h4 class="text-lg font-bold text-gold-300 mb-4">للحجز والاستفسار</h4>
+          <div class="flex flex-col gap-3 w-full max-w-xs">
+            <a
+              href="tel:01206070495"
+              dir="ltr"
+              class="flex items-center justify-center md:justify-start gap-3 bg-cream-50/10 hover:bg-cream-50/20 border border-gold-400/30 rounded-xl px-4 py-3 transition-colors"
+            >
+              <svg class="w-5 h-5 text-gold-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <span class="font-bold tracking-wider text-base">01206070495</span>
+            </a>
+
+            <a
+              href="https://wa.me/201206070495"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-center md:justify-start gap-3 bg-burgundy-700 hover:bg-burgundy-800 border border-gold-400/40 rounded-xl px-4 py-3 transition-colors font-bold text-sm"
+            >
+              <span>راسلينا مباشرة عبر واتساب</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Location Column -->
+        <div class="flex flex-col items-center md:items-start">
+          <h4 class="text-lg font-bold text-gold-300 mb-4">العنوان والموقع</h4>
+          <div class="bg-cream-50/10 border border-gold-400/30 rounded-xl p-4 w-full max-w-xs space-y-2 text-sm">
+            <div class="flex items-start justify-center md:justify-start gap-2.5">
+              <svg class="w-5 h-5 text-gold-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <div class="text-right">
+                <p class="font-bold text-cream-50">طنطا - شارع الجمهورية - شارع الحكمة</p>
+                <p class="text-xs text-cream-200/80 mt-1" dir="ltr">Tanta - El Gomhoreya St - El Hekma St</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div>
-        <h4 class="text-lg font-bold text-gold-300 mb-3">للحجز والاستفسار</h4>
-        <a href="tel:01206070495" dir="ltr" class="font-bold text-base block">01206070495</a>
+
+      <!-- Copyright -->
+      <div class="mt-12 pt-6 border-t border-gold-400/20 text-center text-xs sm:text-sm text-cream-200/70">
+        © <span id="year">2027</span> <span class="font-serifLux text-gold-300">kokii - Lashes Artist</span>. جميع الحقوق محفوظة.
       </div>
-      <div>
-        <h4 class="text-lg font-bold text-gold-300 mb-3">العنوان والموقع</h4>
-        <p class="font-bold text-cream-50">طنطا - شارع الجمهورية - شارع الحكمة</p>
-        <p class="text-xs text-cream-200/80 mt-1" dir="ltr">Tanta - El Gomhoreya St - El Hekma St</p>
-      </div>
-    </div>
-    <div class="pb-8 text-center text-xs text-cream-200/70">
-      © <span id="year">2027</span> kokii - Lashes Artist. جميع الحقوق محفوظة.
     </div>
   </footer>
 
-  <!-- CART DRAWER -->
-  <div id="cart-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300" onclick="closeCart()"></div>
-  <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-cream-50 z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 ease-out flex flex-col border-r border-gold-400/50">
+  <!-- ===================================================================== -->
+  <!-- 4. INTERACTIVE CART & BOOKING DRAWER                                  -->
+  <!-- ===================================================================== -->
+  <!-- Backdrop -->
+  <div
+    id="cart-backdrop"
+    class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"
+    onclick="closeCart()"
+  ></div>
+
+  <!-- Slide-in Drawer -->
+  <aside
+    id="cart-drawer"
+    class="fixed top-0 left-0 h-full w-full max-w-md bg-cream-50 z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 ease-out flex flex-col border-r border-gold-400/50"
+    aria-label="سلة الحجز"
+  >
+    <!-- Drawer Header -->
     <div class="bg-emeraldDeep-900 text-cream-50 px-6 py-4 flex items-center justify-between border-b border-gold-400/40">
-      <h3 class="font-extrabold text-base">سلة الحجز</h3>
-      <button type="button" onclick="closeCart()" aria-label="إغلاق السلة" class="p-2 text-cream-100 cursor-pointer">✕</button>
-    </div>
-    <div class="flex-1 overflow-y-auto custom-scroll p-5 space-y-6">
-      <div>
-        <div class="flex items-center justify-between mb-3">
-          <h4 class="text-sm font-bold text-emeraldDeep-900">الستايلات المختارة</h4>
-          <button id="clear-cart-btn" type="button" onclick="clearCart()" class="text-xs text-burgundy-700 hover:underline hidden cursor-pointer">إفراغ السلة</button>
+      <div class="flex items-center gap-2.5">
+        <svg class="w-6 h-6 text-gold-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+        <div>
+          <h3 class="font-extrabold text-base leading-tight">سلة الحجز</h3>
+          <p class="text-[11px] text-gold-300">kokii Lashes Artist — عرض الكريسماس</p>
         </div>
-        <div id="cart-items-list" class="space-y-3"></div>
+      </div>
+      <button
+        type="button"
+        onclick="closeCart()"
+        aria-label="إغلاق السلة"
+        class="p-2 rounded-full hover:bg-cream-50/10 text-cream-100 transition-colors cursor-pointer"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Scrollable Cart Content -->
+    <div class="flex-1 overflow-y-auto custom-scroll p-5 space-y-6">
+      
+      <!-- Items Container -->
+      <div>
+        <h4 class="text-sm font-bold text-emeraldDeep-900 mb-3 flex items-center justify-between">
+          <span>الستايلات المختارة</span>
+          <button
+            id="clear-cart-btn"
+            type="button"
+            onclick="clearCart()"
+            class="text-xs text-burgundy-700 hover:underline hidden cursor-pointer"
+          >
+            إفراغ السلة
+          </button>
+        </h4>
+
+        <div id="cart-items-list" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Live Total Box -->
         <div class="mt-4 bg-cream-100 border border-gold-400/50 rounded-2xl p-4 flex items-center justify-between">
           <span class="font-bold text-emeraldDeep-900 text-sm">الإجمالي الكلي</span>
           <span id="cart-total-price" class="font-extrabold text-xl text-burgundy-700">0 EGP</span>
         </div>
       </div>
-      <form id="booking-form" onsubmit="sendWhatsAppBooking(event)" class="space-y-3 border-t border-gold-400/30 pt-5">
-        <input id="customer-name" type="text" required placeholder="الاسم بالكامل" class="w-full rounded-xl border border-gold-400/50 bg-white px-3.5 py-2.5 text-sm" />
-        <input id="customer-phone" type="tel" required dir="ltr" placeholder="01xxxxxxxxx" class="w-full rounded-xl border border-gold-400/50 bg-white px-3.5 py-2.5 text-sm text-right" />
-        <input id="preferred-time" type="text" required placeholder="الموعد المفضل (اليوم والساعة)" class="w-full rounded-xl border border-gold-400/50 bg-white px-3.5 py-2.5 text-sm" />
-        <textarea id="customer-notes" rows="2" placeholder="ملاحظات إضافية (اختياري)" class="w-full rounded-xl border border-gold-400/50 bg-white px-3.5 py-2 text-sm resize-none"></textarea>
-        <button type="submit" class="w-full bg-emeraldDeep-800 hover:bg-emeraldDeep-900 text-cream-50 font-extrabold py-3.5 px-5 rounded-full border border-gold-400/50 cursor-pointer">
-          إرسال الحجز عبر واتساب
-        </button>
-      </form>
-    </div>
-  </aside>
 
-  <script>
-    const products = [
-      { id: 1, name: "Classic", price: 75, image: "images/classic.html.jpeg", description: "مظهر طبيعي وناعم يبرز جمال الرموش بشكل يومي أنيق." },
-      { id: 2, name: "Hybrid", price: 110, image: "images/hybrid.html.jpeg", description: "مزيج متوازن بين الكلاسيك والفوليوم لكثافة جذابة وطبيعية." },
-      { id: 3, name: "Volume", price: 120, image: "images/volume.html.jpeg", description: "كثافة أعلى وامتلاء واضح لإطلالة مسائية ساحرة." },
-      { id: 4, name: "Mega Volume", price: 130, image: "images/mega-volume.html.jpeg", description: "أقصى درجات الكثافة والسواد لمظهر جريء ومميز جداً." },
-      { id: 5, name: "Wispy", price: 140, image: "images/wispy.html.jpeg", description: "توزيع بأطوال متدرجة لإعطاء تأثير ريشي جذاب وعصري." },
-      { id: 6, name: "Cat Eye", price: 150, image: "images/cat-eye.html.jpeg", description: "رموش أطول عند الزاوية الخارجية لسحبة عين جذابة." },
-      { id: 7, name: "Doll Eye", price: 160, image: "images/doll-eye.html.jpeg", description: "رموش أطول في المنتصف لتوسيع العين ومنحها مظهر بريء وحيوي." },
-      { id: 8, name: "Lash Lift", price: 170, image: "images/lash-lift.html.jpeg", description: "رفع وتقويس الرموش الطبيعية لمظهر أطول وأكثر إشراقاً." },
-      { id: 9, name: "Anime", price: 100, image: "images/anime.html.jpeg", description: "خصلات بارزة ومحددة مستوحاة من ستايل الأنمي العصري." }
-    ];
-
-    let cart = [];
-    let cacheBust = '';
-    let imageStatus = {};
-
-    function renderDiagnostics() {
-      const list = document.getElementById('diag-list');
-      const summary = document.getElementById('diag-summary');
-
-      let okCount = 0;
-      let errCount = 0;
-
-      list.innerHTML = products.map((product) => {
-        const status = imageStatus[product.id] || 'checking';
-        if (status === 'ok') okCount++;
-        if (status === 'error') errCount++;
-
-        const badgeClass =
-          status === 'ok'
-            ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
-            : status === 'error'
-              ? 'bg-red-50 border-red-300 text-red-800'
-              : 'bg-amber-50 border-amber-200 text-amber-800';
-
-        const statusLabel =
-          status === 'ok'
-            ? '✅ نجحت (200)'
-            : status === 'error'
-              ? '❌ 404 / غير موجودة'
-              : '⏳ جاري التحميل...';
-
-        return `
-          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${badgeClass}">
-            <div class="min-w-0">
-              <div class="font-bold truncate">${product.name}</div>
-              <div class="font-mono text-[10px] opacity-80 truncate" dir="ltr">${product.image}</div>
-            </div>
-            <span class="shrink-0 font-bold text-[11px]">${statusLabel}</span>
-          </div>
-        `;
-      }).join('');
-
-      summary.textContent = `نجح: ${okCount} | 404: ${errCount} | من ${products.length}`;
-    }
-
-    function markImageStatus(id, status) {
-      imageStatus[id] = status;
-      renderDiagnostics();
-    }
-
-    function toggleDiagnostics() {
-      const body = document.getElementById('diag-body');
-      const btn = document.getElementById('diag-toggle-btn');
-      const isHidden = body.classList.toggle('hidden');
-      btn.textContent = isHidden ? 'إظهار القائمة' : 'إخفاء القائمة';
-    }
-
-    function renderCatalog() {
-      const grid = document.getElementById('lash-grid');
-      imageStatus = {};
-      products.forEach((p) => { imageStatus[p.id] = 'checking'; });
-      renderDiagnostics();
-
-      grid.innerHTML = products.map((product) => {
-        const src = cacheBust ? `${product.image}?v=${cacheBust}` : product.image;
-        return `
-          <article class="group bg-cream-50 rounded-3xl overflow-hidden shadow-luxury border border-gold-400/40 hover:border-gold-400 transition-all duration-300 hover:-translate-y-1 flex flex-col">
-            <div class="relative bg-cream-200 aspect-[4/3] w-full overflow-hidden border-b border-gold-400/25">
-              <img
-                src="${src}"
-                alt="${product.name}"
-                loading="eager"
-                onload="markImageStatus(${product.id}, 'ok')"
-                onerror="markImageStatus(${product.id}, 'error')"
-                class="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
-              />
-            </div>
-            <div class="p-5 sm:p-6 flex-1 flex flex-col">
-              <div class="flex items-center justify-between gap-2 mb-2.5">
-                <h3 class="font-serifLux text-xl sm:text-2xl font-bold text-emeraldDeep-900">${product.name}</h3>
-                <span class="bg-burgundy-700 text-cream-50 font-extrabold text-sm sm:text-base px-3.5 py-1 rounded-full border border-gold-300/60 shrink-0" dir="ltr">${product.price} EGP</span>
-              </div>
-              <p class="text-sm text-gray-600 leading-relaxed mb-5 flex-1">${product.description}</p>
-              <button
-                type="button"
-                onclick="addToCart(${product.id})"
-                class="w-full bg-emeraldDeep-800 hover:bg-emeraldDeep-900 text-cream-50 font-bold py-3 px-4 rounded-xl border border-gold-400/40 cursor-pointer"
-              >
-                أضف للسلة
-              </button>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    function reloadCatalogImages() {
-      cacheBust = String(Date.now());
-      renderCatalog();
-      showToast('تمت إعادة فحص الصور الـ 9 من مجلد images/');
-    }
-
-    function addToCart(id) {
-      const product = products.find((s) => s.id === id);
-      if (!product) return;
-      const existing = cart.find((c) => c.id === id);
-      if (existing) existing.qty += 1;
-      else cart.push({ ...product, qty: 1 });
-      updateCartUI();
-      showToast(`تمت إضافة "${product.name}" إلى سلة الحجز ✨`);
-    }
-
-    function changeQty(id, delta) {
-      const item = cart.find((c) => c.id === id);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) cart = cart.filter((c) => c.id !== id);
-      updateCartUI();
-    }
-
-    function removeItem(id) {
-      cart = cart.filter((c) => c.id !== id);
-      updateCartUI();
-    }
-
-    function clearCart() {
-      cart = [];
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      const badge = document.getElementById('cart-count-badge');
-      const list = document.getElementById('cart-items-list');
-      const totalEl = document.getElementById('cart-total-price');
-      const clearBtn = document.getElementById('clear-cart-btn');
-      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
-      const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      badge.textContent = totalItems;
-      totalEl.textContent = `${totalPrice} EGP`;
-      if (cart.length === 0) {
-        clearBtn.classList.add('hidden');
-        list.innerHTML = '<div class="text-center py-8 px-4 rounded-2xl border border-dashed border-gold-400/50 bg-cream-100/60 text-sm text-gray-500">السلة فارغة حالياً</div>';
-        return;
-      }
-      clearBtn.classList.remove('hidden');
-      list.innerHTML = cart.map((item) => `
-        <div class="bg-white rounded-2xl p-3.5 border border-gold-400/35 flex items-center justify-between gap-3">
+      <!-- Quick Booking Form -->
+      <div class="border-t border-gold-400/30 pt-5">
+        <h4 class="text-sm font-bold text-emeraldDeep-900 mb-3">بيانات تأكيد الحجز</h4>
+        <form id="booking-form" onsubmit="sendWhatsAppBooking(event)" class="space-y-3.5">
           <div>
-            <span class="font-serifLux font-bold text-emeraldDeep-900">${item.name}</span>
-            <span class="text-xs font-bold text-burgundy-700 mr-2" dir="ltr">${item.price} EGP</span>
+            <label for="customer-name" class="block text-xs font-semibold text-gray-700 mb-1">الاسم بالكامل</label>
+            <input
+              id="customer-name"
+              type="text"
+              required
+              placeholder="مثال: سارة أحمد"
+              class="w-full rounded-xl border border-gold-400/50 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400/60 focus:border-gold-500"
+            />
           </div>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-full bg-cream-100 border border-gold-400/40 font-bold cursor-pointer">+</button>
-            <span class="w-5 text-center text-xs font-extrabold">${item.qty}</span>
-            <button type="button" onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-full bg-cream-100 border border-gold-400/40 font-bold cursor-pointer">-</button>
-            <button type="button" onclick="removeItem(${item.id})" class="text-gray-400 hover:text-burgundy-700 text-sm px-1 cursor-pointer">✕</button>
+
+          <div>
+            <label for="customer-phone" class="block text-xs font-semibold text-gray-700 mb-1">رقم الهاتف</label>
+            <input
+              id="customer-phone"
+              type="tel"
+              required
+              dir="ltr"
+              placeholder="01xxxxxxxxx"
+              class="w-full rounded-xl border border-gold-400/50 bg-white px-3.5 py-2.5 text-sm text-right focus:outline-none focus:ring-2 focus:ring-gold-400/60 focus:border-gold-500"
+            />
           </div>
-        </div>
-      `).join('');
-    }
 
-    function openCart() {
-      const backdrop = document.getElementById('cart-backdrop');
-      const drawer = document.getElementById('cart-drawer');
-      backdrop.classList.remove('hidden');
-      requestAnimationFrame(() => {
-        backdrop.classList.remove('opacity-0');
-        drawer.classList.remove('-translate-x-full');
-      });
-    }
+          <div>
+            <label for="preferred-time" class="block text-xs font-semibold text-gray-700 mb-1">الموعد المفضل (اليوم والساعة)</label>
+            <input
+              id="preferred-time"
+              type="text"
+              required
+              placeholder="مثال: غداً الساعة 5 مساءً"
+              class="w-full rounded-xl border border-gold-400/50 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400/60 focus:border-gold-500"
+            />
+          </div>
 
-    function closeCart() {
-      const backdrop = document.getElementById('cart-backdrop');
-      const drawer = document.getElementById('cart-drawer');
-      backdrop.classList.add('opacity-0');
-      drawer.classList.add('-translate-x-full');
-      setTimeout(() => backdrop.classList.add('hidden'), 300);
-    }
+          <div>
+            <label for="customer-notes" class="block text-xs font-semibold text-gray-700 mb-1">ملاحظات إضافية (اختياري)</label>
+            <textarea
+              id="customer-notes"
+              rows="2"
+              placeholder="مثال: أفضل أن يكون الطول طبيعي أو لدي حساسية معينة..."
+              class="w-full rounded-xl border border-gold-400/50 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400/60 focus:border-gold-500 resize-none"
+            ></textarea>
+          </div>
 
-    function sendWhatsAppBooking(event) {
-      event.preventDefault();
-      if (cart.length === 0) {
-        showToast('من فضلك أضيفي ستايل واحد على الأقل إلى السلة أولاً', true);
-        return;
-      }
-      const name = document.getElementById('customer-name').value.trim();
-      const phone = document.getElementById('customer-phone').value.trim();
-      const preferredTime = document.getElementById('preferred-time').value.trim();
-      const notes = document.getElementById('customer-notes').value.trim();
-      const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      let message = `مرحباً kokii Lashes Artist ✨\nأرغب في حجز عرض الكريسماس:\n\n`;
-      cart.forEach((item) => { message += `• ${item.name} × ${item.qty} = ${item.price * item.qty} EGP\n`; });
-      message += `\n💰 الإجمالي: ${totalPrice} EGP\n👤 الاسم: ${name}\n📞 الهاتف: ${phone}\n📅 الموعد: ${preferredTime}`;
-      if (notes) message += `\n📝 ملاحظات: ${notes}`;
-      window.open(`https://wa.me/201206070495?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
-    }
-
-    function showToast(text, isWarning = false) {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg text-sm font-bold border ${isWarning ? 'bg-burgundy-800 text-cream-50 border-gold-400/50' : 'bg-emeraldDeep-900 text-cream-50 border-gold-400/60'}`;
-      toast.textContent = text;
-      container.appendChild(toast);
-      setTimeout(() => toast.remove(), 2600);
-    }
-
-    document.getElementById('open-cart-btn').addEventListener('click', openCart);
-    document.getElementById('year').textContent = new Date().getFullYear();
-    renderCatalog();
-    updateCartUI();
-  </script>
-</body>
-</html>
+          <!-- WhatsApp Submit Button -->
+          <button
+            type="submit"
+            class="w-full flex items-center justify-center gap-2.5 bg-gradient-to-r from-emeraldDeep-800 to-emeraldDeep-900 hover:brightness-110 text-cream-50 font-extrabold py-3.5 px-5 rounded-full shadow-lg border border-gold-400/50 transition-all cursor-pointer mt-2"
+          >
+            <svg class="w-5 h-5 text-gold-300" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.47 0 .11 5.36.11 11.95c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 005.78 1.48h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.4zM12.07 21.8h-.01a9.88 9.88 0 01-5.04-1.38l-.3
